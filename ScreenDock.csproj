@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Product>浮屏</Product>
+    <Description>浏览器窗口托管与召回</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="tools/**/*.cs" />
+    <EmbeddedResource Include="tools/visibility.html" LogicalName="visibility.html" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>窗口可见性检测</title>
+<style>
+body { background:#11243c; color:#eaf4ff; font:18px/1.6 'Microsoft YaHei UI'; padding:3vw; max-width:760px; margin:auto }
+strong { color:#63e3c2; font:600 56px 'Segoe UI' }
+p { margin:10px 0 }
+#motion { height:12px; background:#63e3c2; border-radius:6px }
+</style>
+<h1>浮屏 · 绘制检测</h1>
+<div id="motion"></div>
+<strong id="frames"></strong> 帧
+<p id="state"></p>
+<p>数字持续增加，说明本页的动画仍在运行。托管后也可在浮屏管理界面查看帧数。</p>
+<p>点击任务栏编号图标召回后，在地址栏打开目标网页，再最小化窗口送回托管。每个窗口只保持一个选中的标签页。</p>
+<script>
+let count = 0
+function draw() {
+  count++
+  document.querySelector('#motion').style.backgroundColor = `hsl(${count % 360} 90% 60%)`
+  requestAnimationFrame(draw)
+}
+draw()
+function report() {
+  document.title = `ScreenProbe${location.hash} ${document.visibilityState} focus=${document.hasFocus()} frames=${count}`
+  document.querySelector('#state').textContent = `${document.hidden ? '页面已隐藏' : '页面可见'} · ${document.hasFocus() ? '有输入焦点' : '无输入焦点'}`
+  document.querySelector('#frames').textContent = count
+}
+report()
+setInterval(report, 250)
+</script>

@@ -1,0 +1,13 @@
+# 构建输出
+bin/
+obj/
+dist/
+
+# IDE
+.vs/
+*.user
+*.suo
+
+# 系统文件
+Thumbs.db
+.DS_Store
